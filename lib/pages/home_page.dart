@@ -1,80 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:pertemuan_widget/pages/detail_page.dart';
+import 'package:pertemuan_widget/pages/login_page.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({
-    super.key,
-  });
+class HomePage extends StatefulWidget {
+  final String username;
+  const HomePage({super.key, required this.username});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Whatsapp',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold
-          ),
+          'Whatsapp test',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.teal,
+        actions: [
+          IconButton(
+            onPressed: (){
+              Navigator.pushAndRemoveUntil(
+                context, 
+                MaterialPageRoute(builder: (context) => LoginPage()), 
+                (route) => false
+              );
+            }, 
+            icon: Icon(Icons.logout)
+          )
+        ],
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Card(
-              color: Colors.white,
-              elevation: 5,
-              child: Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Column(
-                  children: [
-                    Image.asset('assets/images/miayam.jpeg'),
-                    SizedBox(height: 16,),
-                    IconButton(
-                      onPressed: (){}, 
-                      icon: Icon(
-                        Icons.favorite, 
-                        color: Colors.red,
-                      )
-                    ),
-                    SizedBox(height: 20,),
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Email',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(40)
-                        )
-                      ),
-                    ),
-                    SizedBox(height: 20,),
-                    TextField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        hintText: 'Password',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(40)
-                        )
-                      ),
-                    ),
-                
-                    SizedBox(height: 24,),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: (){}, 
-                        child: Text('Login')
-                      ),
-                    ),
-                
-                    TextButton(onPressed: (){}, child: Text('Forgot password?'))
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+
+      body: Column(
+        children: [
+          Text(widget.username),
+          ElevatedButton(
+            onPressed: (){
+              Navigator.push(
+                context, 
+                MaterialPageRoute(builder: (context) => DetailPage())
+              );
+            }, 
+            child: Text("Halaman detail")
+          )
+        ],
       ),
     );
   }
